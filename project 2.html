@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaapi Corner</title>
+  <style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #4E342E;
+  --background-color: #FFF8E7;
+  --accent-color: #C2410C;
+  --text-color: #3E2723;
+  --heading-font: Georgia, serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body-font); background: var(--background-color); color: var(--text-color); line-height: 1.6; }
+h1, h2, h3 { font-family: var(--heading-font); color: var(--main-color); line-height: 1.25; }
+h2 { font-size: 1.8rem; margin-bottom: 20px; }
+
+header { position: sticky; top: 0; z-index: 10; background: var(--main-color); color: var(--background-color); padding: 10px 16px; }
+.logo { font-family: var(--heading-font); font-size: 1.3rem; }
+nav { display: flex; gap: 16px; overflow-x: auto; white-space: nowrap; padding: 6px 0; }
+nav a { color: var(--background-color); text-decoration: none; font-size: 0.9rem; }
+nav a:hover { text-decoration: underline; }
+
+section { max-width: 1000px; margin: 0 auto; padding: 56px 20px; text-align: center; scroll-margin-top: 90px; }
+.hero { padding: 90px 20px; }
+.hero .big { font-size: 4rem; }
+.hero h1 { font-size: clamp(1.8rem, 6vw, 3rem); margin-bottom: 24px; }
+
+.button { display: inline-block; background: var(--accent-color); color: white; border: 2px solid var(--accent-color); border-radius: var(--corner); padding: 12px 24px; font-family: var(--body-font); font-size: 1rem; text-decoration: none; cursor: pointer; }
+.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.filters .button.active { box-shadow: 0 0 0 3px var(--background-color), 0 0 0 6px var(--main-color); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.card { background: color-mix(in srgb, var(--background-color), white 60%); border-radius: var(--corner); padding: 24px; box-shadow: 0 4px 12px color-mix(in srgb, var(--text-color) 15%, transparent); transition: transform var(--hover-time), box-shadow var(--hover-time); }
+.card:hover { transform: translateY(var(--hover-lift)); box-shadow: 0 12px 24px color-mix(in srgb, var(--text-color) 25%, transparent); }
+.card .emoji { font-size: 3rem; }
+.hidden { display: none; }
+
+.special { border: 3px dashed var(--accent-color); border-radius: var(--corner); padding: 28px; }
+.price { font-weight: bold; font-size: 1.2rem; margin: 6px 0; }
+details { background: color-mix(in srgb, var(--background-color), white 60%); border-radius: var(--corner); padding: 14px 18px; margin-bottom: 12px; text-align: left; }
+summary { cursor: pointer; font-weight: bold; }
+footer { background: var(--main-color); color: var(--background-color); text-align: center; padding: 24px 16px; }
+
+.fade { opacity: 0; transform: translateY(var(--fade-distance)); transition: opacity var(--fade-time), transform var(--fade-time); }
+.fade.show { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade { opacity: 1; transform: none; transition: none; }
+  .card { transition: none; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER SECTION -->
+  <header>
+    <div class="logo">☕ Kaapi Corner</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#special">Special</a>
+      <a href="#menu">Menu</a>
+      <a href="#hours">Hours</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#clients">Clients</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+<main>
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="big">☕</div>
+    <h1>Fresh filter coffee, warm conversations</h1>
+    <a class="button" href="#menu">See Our Menu</a>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Kaapi Corner is a café for students, families and office workers. Come and visit us!</p>
+    <p>Our story: Add details here</p>
+  </section>
+
+  <!-- TODAY'S SPECIAL SECTION -->
+  <section id="special">
+    <h2>Today's Special</h2>
+    <div class="special">
+      <h3>☕ Filter Coffee + 🥪 Veg Sandwich</h3>
+      <p class="price">Rs. 100</p>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <div class="filters">
+      <button type="button" class="button" data-filter="all">All</button>
+      <button type="button" class="button" data-filter="veg">Veg</button>
+      <button type="button" class="button" data-filter="non-veg">Non-veg</button>
+    </div>
+    <div class="grid">
+      <article class="card item" data-type="veg">
+        <div class="emoji">☕</div>
+        <h3>Filter Coffee</h3>
+        <p class="price">Rs. 30</p>
+        <p>🟢 Veg</p>
+      </article>
+      <article class="card item" data-type="veg">
+        <div class="emoji">🍵</div>
+        <h3>Masala Tea</h3>
+        <p class="price">Rs. 25</p>
+        <p>🟢 Veg</p>
+      </article>
+      <article class="card item" data-type="veg">
+        <div class="emoji">🥪</div>
+        <h3>Veg Sandwich</h3>
+        <p class="price">Rs. 80</p>
+        <p>🟢 Veg</p>
+      </article>
+      <article class="card item" data-type="non-veg">
+        <div class="emoji">🌯</div>
+        <h3>Chicken Roll</h3>
+        <p class="price">Rs. 120</p>
+        <p>🔴 Non-veg</p>
+      </article>
+      <article class="card item" data-type="non-veg">
+        <div class="emoji">🥐</div>
+        <h3>Egg Puff</h3>
+        <p class="price">Rs. 35</p>
+        <p>🔴 Non-veg</p>
+      </article>
+      <article class="card item" data-type="veg">
+        <div class="emoji">🍫</div>
+        <h3>Chocolate Brownie</h3>
+        <p class="price">Rs. 90</p>
+        <p>🟢 Veg</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- OPENING HOURS SECTION -->
+  <section id="hours">
+    <h2>Opening Hours</h2>
+    <p>🕖 Open every day, 7 AM to 10 PM</p>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services">
+    <h2>Services</h2>
+    <div class="grid">
+      <div class="card"><div class="emoji">🍽️</div><h3>Service 1</h3><p>Add details here</p></div>
+      <div class="card"><div class="emoji">🛍️</div><h3>Service 2</h3><p>Add details here</p></div>
+      <div class="card"><div class="emoji">🎉</div><h3>Service 3</h3><p>Add details here</p></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card"><div class="emoji">📌</div><h3>Project 1</h3><p>Add details here</p></div>
+      <div class="card"><div class="emoji">📌</div><h3>Project 2</h3><p>Add details here</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section id="testimonials">
+    <h2>Testimonials</h2>
+    <div class="grid">
+      <div class="card"><div class="emoji">💬</div><h3>Customer 1</h3><p>Add details here</p></div>
+      <div class="card"><div class="emoji">💬</div><h3>Customer 2</h3><p>Add details here</p></div>
+    </div>
+  </section>
+
+  <!-- CLIENTS SECTION -->
+  <section id="clients">
+    <h2>Clients</h2>
+    <div class="grid">
+      <div class="card"><div class="emoji">🤝</div><h3>Client 1</h3><p>Add details here</p></div>
+      <div class="card"><div class="emoji">🤝</div><h3>Client 2</h3><p>Add details here</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details><summary>When are you open?</summary><p>Every day, 7 AM to 10 PM.</p></details>
+    <details><summary>Do you have veg items?</summary><p>Yes: Filter Coffee, Masala Tea, Veg Sandwich and Chocolate Brownie.</p></details>
+    <details><summary>What is today's special?</summary><p>Filter Coffee with Veg Sandwich, Rs. 100.</p></details>
+    <details><summary>Do you deliver?</summary><p>Add details here</p></details>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>📍 Address: Add details here</p>
+    <p>📞 Phone: Add details here</p>
+    <p>✉️ Email: Add details here</p>
+  </section>
+</main>
+
+  <!-- FOOTER SECTION -->
+  <footer>
+    <p>☕ Kaapi Corner · Open every day, 7 AM to 10 PM</p>
+    <p>An imaginary café, made as a project.</p>
+  </footer>
+
+  <script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const FIRST_FILTER = "all";
+
+// MENU FILTER
+const buttons = document.querySelectorAll("[data-filter]");
+const items = document.querySelectorAll(".item");
+
+function showItems(filter) {
+  items.forEach(item => {
+    item.classList.toggle("hidden", filter !== "all" && item.dataset.type !== filter);
+  });
+  buttons.forEach(button => {
+    const active = button.dataset.filter === filter;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active);
+  });
+}
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => showItems(button.dataset.filter));
+});
+showItems(FIRST_FILTER);
+
+// FADE IN ON SCROLL
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: FADE_START });
+
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.add("fade");
+    observer.observe(section);
+  });
+}
+  </script>
+</body>
+</html>
